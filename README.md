@@ -1,4 +1,4 @@
-# Python Domain Status Scanner
+# URL_Scan
 
 Mini-script en Python pour parser une liste de domaines, vérifier leur statut HTTP et exporter les résultats au format JSON.
 
@@ -9,8 +9,15 @@ Mini-script en Python pour parser une liste de domaines, vérifier leur statut H
 - Gestion des erreurs et des timeouts (`requests.exceptions.RequestException`).
 - Export des données dans `resultats_scan.json`.
 
-## Utilisation
+## Installation & Lancement
 
 ```bash
+# Cloner le repo
+git clone [https://github.com/0cem0/URL_Scan.git](https://github.com/0cem0/URL_Scan.git)
+cd URL_Scan
+
+# Installer la dépendance
 pip install requests
+
+# Lancer le script
 python script.py
