@@ -1,4 +1,4 @@
-# Script scan url hésitez pas à star le repo
+# Script scan url hésitez pas à star ou fork le repo
 
 import json
 import requests
