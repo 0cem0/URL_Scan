@@ -13,7 +13,7 @@ Mini-script en Python pour parser une liste de domaines, vérifier leur statut H
 
 ```bash
 # Cloner le repo
-git clone [https://github.com/0cem0/URL_Scan.git](https://github.com/0cem0/URL_Scan.git)
+git clone https://github.com/0cem0/URL_Scan.git
 cd URL_Scan
 
 # Installer la dépendance
