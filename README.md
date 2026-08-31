@@ -1,23 +1,25 @@
+> *Pour la version française du README, cliquez [ici](README.fr.md).*
+
 # URL_Scan
 
-Mini-script en Python pour parser une liste de domaines, vérifier leur statut HTTP et exporter les résultats au format JSON.
+A lightweight Python script to parse a list of domains, check their HTTP status codes, and export the results into a JSON file.
 
-## Fonctionnalités
+## Features
 
-- Formatting automatique des URLs en `https://` via list comprehension.
-- Récupération du `status_code` et de l'en-tête `Server`.
-- Gestion des erreurs et des timeouts (`requests.exceptions.RequestException`).
-- Export des données dans `resultats_scan.json`.
+* **URL Formatting:** Automatically formats inputs into valid `https://` URLs using list comprehension.
+* **HTTP Inspection:** Fetches the HTTP `status_code` and the `Server` header for each domain.
+* **Error Handling:** Gracefully handles network errors and timeouts using `requests.exceptions.RequestException`.
+* **Data Export:** Exports structured scan results into `resultats_scan.json`.
 
-## Installation & Lancement
+## Installation & Usage
 
 ```bash
-# Cloner le repo
-git clone https://github.com/0cem0/URL_Scan.git
+# Clone the repository
+git clone [https://github.com/0cem0/URL_Scan.git](https://github.com/0cem0/URL_Scan.git)
 cd URL_Scan
 
-# Installer la dépendance
+# Install dependencies
 pip install requests
 
-# Lancer le script
+# Run the script
 python script.py
