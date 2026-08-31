@@ -1,56 +1,51 @@
-# Script scan url hésitez pas à star ou fork le repo
+# URL Scanner - Feel free to star or fork this repo!
 
 import json
 import requests
 import sys
 
-# Récupération arguments
-domaines = sys.argv[1:]
+domains = sys.argv[1:]
 
-if not domaines:
-    print("Usage : python url_scanner.py <domaine1> <domaine2> ...")
+if not domains:
+    print("Usage: python url_scanner.py <domain1> <domain2> ...")
     sys.exit()
 
-# Préparation URLs (évite les doublons http/https)
 urls = [
     d if d.startswith(("http://", "https://")) else "https://" + d
-    for d in domaines
+    for d in domains
 ]
 
-# Confirmation utilisateur
-print(f"Cibles détectées ({len(urls)}) : {', '.join(domaines)}")
+print(f"Targets detected ({len(urls)}): {', '.join(domains)}")
 user_confirmation = (
-    input("Voulez-vous vraiment effectuer le scan ? (y/n) : ").strip().lower()
+    input("Do you really want to run the scan? (y/n): ").strip().lower()
 )
 
 if user_confirmation == "y":
-    print("\nLancement du scan...\n")
+    print("\nStarting scan...\n")
 elif user_confirmation == "n":
-    print("Scan annulé.")
+    print("Scan cancelled.")
     sys.exit()
 else:
-    print("Entrée invalide (veuillez entrer 'y' ou 'n'). Annulation.")
+    print("Invalid input (please enter 'y' or 'n'). Aborting.")
     sys.exit()
 
-# Boucle scan
-resultats_scan = {}
+scan_results = {}
 headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 for url in urls:
     try:
-        print(f"Scan de {url}...")
+        print(f"Scanning {url}...")
         response = requests.get(url, timeout=5, headers=headers)
         status = response.status_code
-        serveur = response.headers.get("Server", "Inconnu")
+        server = response.headers.get("Server", "Unknown")
     except requests.exceptions.RequestException:
         status = -1
-        serveur = "Hors Ligne"
+        server = "Offline"
 
-    resultats_scan[url] = {"status": status, "serveur": serveur}
+    scan_results[url] = {"status": status, "server": server}
 
-# Sauvegarde
-with open("resultats_scan.json", "w", encoding="utf-8") as f:
-    json.dump(resultats_scan, f, indent=4, ensure_ascii=False)
+with open("scan_results.json", "w", encoding="utf-8") as f:
+    json.dump(scan_results, f, indent=4, ensure_ascii=False)
 
-print("\n--- RÉSULTATS DU SCAN ---")
-print(json.dumps(resultats_scan, indent=4, ensure_ascii=False))
+print("\n--- SCAN RESULTS ---")
+print(json.dumps(scan_results, indent=4, ensure_ascii=False))
